@@ -1,0 +1,1089 @@
+
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#160b1d">
+<title>Kirthi Mah — Oru Kaadhal Payanam ❤️</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Serif+Tamil:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap');
+
+:root {
+  --pink: #ff9cbe;
+  --pink2: #ff5e9d;
+  --cream: #fff0f5;
+  --muted: #e7c5d4;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  background: #160b1d;
+  color: #fff8fb;
+  font-family: 'DM Sans', sans-serif;
+}
+
+body:before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -3;
+  background:
+    radial-gradient(ellipse at 15% 18%, #542344 0, transparent 42%),
+    radial-gradient(ellipse at 85% 78%, #43203f 0, transparent 40%),
+    linear-gradient(135deg, #110a18, #291329 58%, #160b1d);
+}
+
+#glow {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background: radial-gradient(
+    circle at var(--x, 50%) var(--y, 50%),
+    #ff8eb51b,
+    transparent 35%
+  );
+}
+
+#particles {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.spark {
+  position: absolute;
+  color: #ffc0d7;
+  opacity: .45;
+  animation: drift linear infinite;
+}
+
+@keyframes drift {
+  from {
+    transform: translateY(110vh) rotate(0);
+    opacity: 0;
+  }
+  15% {
+    opacity: .5;
+  }
+  to {
+    transform: translateY(-15vh) rotate(200deg);
+    opacity: 0;
+  }
+}
+
+#app {
+  height: 100svh;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+header {
+  width: min(100% - 34px, 780px);
+  margin: auto;
+  padding: 16px 0 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.brand {
+  font: italic 16px 'Playfair Display', serif;
+  color: #ffd1e1;
+}
+
+.count {
+  font-size: 10px;
+  letter-spacing: .15em;
+  color: #e9b8cc;
+  white-space: nowrap;
+}
+
+.progress {
+  width: min(100% - 34px, 780px);
+  height: 2px;
+  background: #ffffff18;
+  margin: 0 auto;
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.progress span {
+  display: block;
+  height: 100%;
+  width: 10%;
+  background: linear-gradient(90deg, #ffc1d7, #f14c90);
+  transition: width .5s;
+}
+
+main {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 16px 22px;
+}
+
+.scene {
+  display: none;
+  width: min(100%, 760px);
+  max-height: 100%;
+  overflow: auto;
+  text-align: center;
+  scrollbar-width: none;
+  animation: appear .65s ease both;
+  padding: 8px 2px;
+}
+
+.scene::-webkit-scrollbar {
+  display: none;
+}
+
+.scene.active {
+  display: block;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: blur(0);
+  }
+}
+
+.kicker {
+  font-size: 10px;
+  letter-spacing: .26em;
+  text-transform: uppercase;
+  color: #ffbad1;
+  margin-bottom: 15px;
+}
+
+h1, h2 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 500;
+  line-height: 1.12;
+  margin: 0 0 17px;
+}
+
+h1 {
+  font-size: clamp(42px, 9vw, 78px);
+}
+
+h2 {
+  font-size: clamp(31px, 6.5vw, 52px);
+}
+
+.italic {
+  font-style: italic;
+  color: #ffabc9;
+}
+
+.copy {
+  max-width: 560px;
+  margin: 0 auto 23px;
+  color: #f0d5e0;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.tamil {
+  font-family: 'Noto Serif Tamil', serif;
+  font-size: clamp(16px, 3.5vw, 19px);
+  line-height: 2.05;
+  color: #ffe5ed;
+  white-space: pre-line;
+}
+
+.poem {
+  max-width: 630px;
+  margin: 22px auto;
+  padding: clamp(20px, 4vw, 34px);
+  border: 1px solid #ffffff25;
+  border-radius: 25px;
+  background: linear-gradient(145deg, #ffffff12, #ffffff06);
+  box-shadow: 0 22px 70px #0004;
+  backdrop-filter: blur(13px);
+}
+
+.poem .tamil {
+  text-shadow: 0 2px 18px #ff9abd1c;
+}
+
+.btn {
+  border: 0;
+  border-radius: 999px;
+  padding: 13px 22px;
+  cursor: pointer;
+  color: white;
+  font: 600 13px 'DM Sans', sans-serif;
+  transition: .25s;
+}
+
+.primary {
+  background: linear-gradient(110deg, #ff9fbe, #e94a91);
+  box-shadow: 0 12px 34px #ef4d8b42;
+}
+
+.secondary {
+  background: #ffffff0c;
+  border: 1px solid #ffffff30;
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+  filter: brightness(1.08);
+}
+
+.buttons {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 22px;
+}
+
+.stage {
+  width: 170px;
+  height: 170px;
+  margin: 0 auto 24px;
+  position: relative;
+  display: grid;
+  place-items: center;
+  perspective: 700px;
+}
+
+.gem {
+  width: 115px;
+  height: 115px;
+  position: relative;
+  transform-style: preserve-3d;
+  animation: gem 7s ease-in-out infinite;
+}
+
+.gem:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 35% 65% 58% 42% / 44% 38% 62% 56%;
+  background: radial-gradient(
+    circle at 30% 25%,
+    #fff 0,
+    #ffd6e4 8%,
+    #ff75a8 35%,
+    #ad2d70 74%,
+    #40143c
+  );
+  box-shadow:
+    inset -15px -18px 25px #3b123d88,
+    0 0 55px #ff72a766;
+}
+
+.gem:after {
+  content: "";
+  position: absolute;
+  inset: -14px;
+  border: 1px solid #ffc5db80;
+  border-radius: 50%;
+  transform: rotateX(65deg) rotateY(25deg);
+}
+
+.ring {
+  position: absolute;
+  inset: 0;
+  border: 1px solid #ffc1d52e;
+  border-radius: 50%;
+  transform: rotateX(68deg);
+  animation: ring 12s linear infinite;
+}
+
+.ring:after {
+  content: "✦";
+  position: absolute;
+  top: 6px;
+  left: 20px;
+  color: #ffe4ee;
+}
+
+@keyframes gem {
+  50% {
+    transform: rotateY(28deg) rotateX(-10deg) translateY(-9px);
+  }
+}
+
+@keyframes ring {
+  to {
+    transform: rotateX(68deg) rotateZ(360deg);
+  }
+}
+
+.tap {
+  width: min(100%, 440px);
+  margin: 20px auto 0;
+  min-height: 145px;
+  border: 1px solid #ffffff2b;
+  border-radius: 23px;
+  background: #ffffff0c;
+  color: #ffe4ee;
+  padding: 22px;
+  cursor: pointer;
+}
+
+.tap strong {
+  font: italic 22px 'Playfair Display', serif;
+  color: #ffd1e1;
+}
+
+.music {
+  font: 11px 'DM Sans', sans-serif;
+  border: 1px solid #ffffff25;
+  background: #ffffff0b;
+  color: #f5dce6;
+  border-radius: 30px;
+  padding: 7px 10px;
+  cursor: pointer;
+}
+
+.music i {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #ff8fb8;
+  margin-right: 6px;
+}
+
+.letter {
+  max-width: 670px;
+  margin: auto;
+  text-align: left;
+  padding: clamp(20px, 4vw, 38px);
+  background: linear-gradient(135deg, #fff9f4, #ffeaf1);
+  color: #54233e;
+  border-radius: 7px 22px 7px 22px;
+  box-shadow: 0 25px 85px #0007;
+  position: relative;
+}
+
+.letter:before {
+  content: "";
+  position: absolute;
+  inset: 9px;
+  border: 1px solid #eab5c8;
+  border-radius: 5px 17px 5px 17px;
+  pointer-events: none;
+}
+
+.letter h3 {
+  text-align: center;
+  font: italic 21px 'Playfair Display', serif;
+  color: #b13f70;
+  margin: 0 0 20px;
+  position: relative;
+}
+
+.lettertext {
+  font-family: 'Noto Serif Tamil', serif;
+  font-size: clamp(13px, 2.9vw, 15px);
+  line-height: 2;
+  white-space: pre-line;
+  font-weight: 500;
+  position: relative;
+}
+
+.sign {
+  text-align: center;
+  font: italic 21px 'Playfair Display', serif;
+  color: #bd5983;
+  margin: 20px 0 0;
+  position: relative;
+}
+
+.tiny {
+  font-size: 11px;
+  color: #d4a9bb;
+  line-height: 1.7;
+  margin-top: 15px;
+}
+
+@media(max-width:480px) {
+  header { padding-top: 12px; }
+  .brand { font-size: 14px; }
+  .stage { width: 145px; height: 145px; }
+  .gem { width: 100px; height: 100px; }
+  .copy { font-size: 13px; }
+  .tamil { line-height: 1.9; }
+  .poem { padding: 19px 15px; }
+  .lettertext { line-height: 1.85; }
+  main { padding: 10px 14px 16px; }
+}
+</style>
+</head>
+
+<body>
+
+<div id="particles"></div>
+<div id="glow"></div>
+
+<div id="app">
+
+<header>
+  <div class="brand">for my thangoo ♡</div>
+
+  <div style="display:flex;gap:10px;align-items:center">
+    <button class="music" onclick="toggleMusic()">
+      <i></i>
+      <span id="musicLabel">Melody: off</span>
+    </button>
+
+    <div class="count" id="count">01 / 10</div>
+  </div>
+</header>
+
+<div class="progress">
+  <span id="bar"></span>
+</div>
+
+<main>
+
+<!-- PAGE 1 : WELCOME -->
+
+<section class="scene active">
+
+  <div class="stage">
+    <div class="ring"></div>
+    <div class="gem"></div>
+  </div>
+
+  <div class="kicker">
+    oru azhagana payanam · unakkaga mattum
+  </div>
+
+  <h1>
+    Hey <span class="italic">Kirthi Mah</span>…
+  </h1>
+
+  <p class="copy">
+    En thangoo… en pattu kutty… en kannu…<br>
+    Idhu oru website mattum illa.
+    En manasula irukkura sila vaarthaigaloda chinna payanam. ❤️
+  </p>
+
+  <button class="btn primary" onclick="go(1)">
+    Unakkaga oru kathai… open pannalama? ✨
+  </button>
+
+  <p class="tiny">
+    Nidhaanama paaru… ovvoru pakkamum unakkaga dhaan.
+  </p>
+
+</section>
+
+
+<!-- PAGE 2 : FIRST FEELING -->
+
+<section class="scene">
+
+  <div class="kicker">pakkam 02 · nee vandha piragu</div>
+
+  <h2>
+    En ulagathula<br>
+    <span class="italic">oru pudhu velicham…</span>
+  </h2>
+
+  <div class="poem">
+    <div class="tamil">
+சில வருகைகள் சத்தமில்லாமல் நிகழும்…
+ஆனால், வாழ்க்கை முழுவதும்
+அதன் சத்தம் கேட்டுக்கொண்டே இருக்கும்.
+
+அப்படித்தான் நீ…
+என் நாட்களுக்குள் வந்தாய்.
+சாதாரணமான நொடிகளுக்குக் கூட
+அழகான அர்த்தம் தந்தாய். ❤️
+    </div>
+  </div>
+
+  <p class="copy">
+    Un presence enakku evlo special-nu
+    sila vaarthaigal-la solla mudiyadhu, thangoo.
+  </p>
+
+  <div class="buttons">
+    <button class="btn secondary" onclick="go(0)">← Back</button>
+    <button class="btn primary" onclick="go(2)">Adutha pakkam →</button>
+  </div>
+
+</section>
+
+
+<!-- PAGE 3 : KAADHAL KAATHIRUPPU -->
+
+<section class="scene">
+
+  <div class="kicker">pakkam 03 · kaadhal kaathiruppu</div>
+
+  <h2>
+    Kaathiruppum kooda<br>
+    <span class="italic">azhagaagudhu…</span>
+  </h2>
+
+  <div class="poem">
+    <div class="tamil">
+உன்னைப் பார்க்காத நேரங்களிலும்
+உன் நினைவுகள் என்னுடன் பேசுகின்றன…
+
+ஒரு செய்திக்காகக் காத்திருக்கும் நிமிடமும்,
+உன் குரலை நினைத்துப் புன்னகைக்கும் பொழுதும்,
+நீ அருகில் இல்லாத தூரத்திலும்
+உன்னை உணரும் அந்த உணர்வும்…
+
+காதல் என்பது அருகில் இருப்பது மட்டுமல்ல;
+தூரத்தில் இருந்தாலும்
+ஒருவரை மனதிற்குள்
+அன்பாகச் சுமந்து செல்வதும்தான். 🥺
+    </div>
+  </div>
+
+  <p class="copy">
+    Kaathiruppu enakku kashtama theriyala…
+    adhu unnai evlo nesikkiren-nu
+    enakke ninaivupaduthura azhagana unarvu.
+  </p>
+
+  <div class="buttons">
+    <button class="btn secondary" onclick="go(1)">← Back</button>
+    <button class="btn primary" onclick="go(3)">Innum irukku… →</button>
+  </div>
+
+</section>
+
+
+<!-- PAGE 4 : HER SMILE -->
+
+<section class="scene">
+
+  <div class="kicker">pakkam 04 · un sirippu</div>
+
+  <h2>
+    Un sirippu…<br>
+    <span class="italic">enakku oru kavidhai</span>
+  </h2>
+
+  <div class="poem">
+    <div class="tamil">
+நிலவிடம் ஒளி கடன் வாங்கவில்லை நீ;
+உன் சிரிப்பிலேயே வெளிச்சம் இருக்கிறது.
+
+மலர்களிடம் அழகைக் கேட்கவில்லை நீ;
+உன் மனதிலேயே மென்மை இருக்கிறது.
+
+உன்னை வர்ணிக்க வார்த்தைகள் தேடினேன்…
+வார்த்தைகள் எல்லாம் அழகாக இருந்தன;
+ஆனால், உன்னைப் போல அழகாக இல்லை. 🌷
+    </div>
+  </div>
+
+  <div class="buttons">
+    <button class="btn secondary" onclick="go(2)">← Back</button>
+    <button class="btn primary" onclick="go(4)">Next page →</button>
+  </div>
+
+</section>
+
+
+<!-- PAGE 5 : HER DREAMS -->
+
+<section class="scene">
+
+  <div class="kicker">pakkam 05 · un kanavugal</div>
+
+  <h2>
+    Un kanavugalukku<br>
+    <span class="italic">naan thunaiya iruppen</span>
+  </h2>
+
+  <div class="poem">
+    <div class="tamil">
+நீ உயரம் தொட வேண்டும்…
+உன் கனவுகள் வானம் தொட வேண்டும்…
+உன் முயற்சிகள் வெற்றியாக வேண்டும்…
+
+அந்தப் பயணத்தில்,
+உன் முன்னால் நின்று வழி சொல்லும்
+ஒருவனாக அல்ல…
+
+உன் அருகில் நின்று,
+“உன்னால் முடியும்” என்று
+நம்பிக்கை கொடுக்கும்
+உன் துணையாக இருக்க ஆசை. ❤️
+    </div>
+  </div>
+
+  <p class="copy">
+    Nee un career-la, un aasai-la, un life-la
+    romba nalla varanum.
+    Unakku pudicha vazhiya nee thairiyama choose pannu.
+    Un vetri-la naan sandhoshappaduven;
+    kashtathula un pakkathula ninnu support pannuven.
+  </p>
+
+  <div class="buttons">
+    <button class="btn secondary" onclick="go(3)">← Back</button>
+    <button class="btn primary" onclick="go(5)">Oru promise… →</button>
+  </div>
+
+</section>
+
+
+<!-- PAGE 6 : PROMISE -->
+
+<section class="scene">
+
+  <div class="kicker">pakkam 06 · en vaakkurudhi</div>
+
+  <h2>
+    Unakku naan solla virumbura<br>
+    <span class="italic">oru promise…</span>
+  </h2>
+
+  <div class="poem">
+    <div class="tamil">
+நீ சோர்ந்து போனால்,
+உன் கனவுகளை நினைவூட்டுவேன்.
+
+நீ பயந்து நின்றால்,
+உன் திறமையை நம்பச் சொல்வேன்.
+
+நீ வெற்றி பெற்றால்,
+உன்னைவிட அதிகமாக மகிழ்வேன்.
+
+நீ தடுமாறினால்,
+உன் கையைப் பிடித்து
+மீண்டும் முயற்சி செய்யத் துணை நிற்பேன்.
+
+உன் வாழ்க்கையை உனக்குப் பதிலாக வாழ மாட்டேன்;
+ஆனால், நீ விரும்பும் வாழ்க்கையை
+உருவாக்கும் பயணத்தில்
+எப்போதும் உன் பக்கம் இருப்பேன். 🫶🏻
+    </div>
+  </div>
+
+  <p class="copy">
+    Unna maatha illa, un kanavugalai niruththa illa…
+    nee nee-ya irukka,
+    unakku support-a irukka dhaan aasai.
+  </p>
+
+  <div class="buttons">
+    <button class="btn secondary" onclick="go(4)">← Back</button>
+    <button class="btn primary" onclick="go(6)">Adutha surprise →</button>
+  </div>
+
+</section>
+
+
+<!-- PAGE 7 : SECRET MESSAGE -->
+
+<section class="scene">
+
+  <div class="kicker">pakkam 07 · oru chinna ragasiyam</div>
+
+  <h2>
+    Unakkaga mattum<br>
+    <span class="italic">oru secret…</span>
+  </h2>
+
+  <p class="copy">
+    Indha heart-ai touch pannu, thangoo. 💌
+  </p>
+
+  <button class="tap"
+    onclick="document.getElementById('secret').innerHTML='என் நாளில் எத்தனை வேலைகள் இருந்தாலும்… உன்னை நினைக்க ஒரு நொடி தேடிக்கொள்வேன். ஏனென்றால், என் மனதுக்கு ஓய்வு தரும் அழகான நினைவு நீதான். ❤️'">
+
+    <span style="font-size:38px">💗</span>
+    <br>
+
+    <strong id="secret">
+      Touch panni paaru…
+    </strong>
+
+  </button>
+
+  <div class="buttons">
+    <button class="btn secondary" onclick="go(5)">← Back</button>
+    <button class="btn primary" onclick="go(7)">En manasula irukkuradhu… →</button>
+  </div>
+
+</section>
+
+
+<!-- PAGE 8 : FUTURE -->
+
+<section class="scene">
+
+  <div class="kicker">pakkam 08 · en aasai</div>
+
+  <h2>
+    Un kooda oru<br>
+    <span class="italic">azhagana naalai…</span>
+  </h2>
+
+  <div class="poem">
+    <div class="tamil">
+பெரிய வாக்குறுதிகள் வேண்டாம்…
+சின்னச் சின்ன மகிழ்ச்சிகள் போதும்.
+
+சில நேரம் சிரித்துப் பேச,
+சில நேரம் அமைதியாக இருக்க,
+ஒருவரின் கனவை ஒருவர் கேட்க,
+ஒருவரின் வளர்ச்சியில் ஒருவர் மகிழ…
+
+வாழ்க்கை எங்கே அழைத்துச் சென்றாலும்,
+அந்தப் பாதையில்
+கைகோர்த்து நடக்க
+ஒரு மனம் வேண்டும்…
+
+அந்த மனமாக
+நான் இருக்க விரும்புகிறேன். 🌙
+    </div>
+  </div>
+
+  <div class="buttons">
+    <button class="btn secondary" onclick="go(6)">← Back</button>
+    <button class="btn primary" onclick="go(8)">Last-a oru kelvi… →</button>
+  </div>
+
+</section>
+
+
+<!-- PAGE 9 : PROPOSAL -->
+
+<section class="scene">
+
+  <div class="kicker">pakkam 09 · idhayathin kelvi</div>
+
+  <h2>
+    Kirthi Mah…<br>
+    <span class="italic">will you be mine?</span>
+  </h2>
+
+  <div class="poem">
+    <div class="tamil">
+உன் பதிலை அவசரப்படுத்த மாட்டேன்…
+உன் மனதின் விருப்பமே எனக்கு முக்கியம்.
+
+என் காதலை உன்னிடம் சொல்லிவிட்டேன்;
+இனி, உன் மனம் சொல்லும் பதிலுக்காக
+அன்போடு காத்திருப்பேன். ❤️
+    </div>
+  </div>
+
+  <p class="copy">
+    Thangoo, en kooda indha azhagana journey-ai
+    start panna unakku manasu irukka?
+    Un answer edhuva irundhaalum,
+    adhai naan madhikkiren.
+  </p>
+
+  <div class="buttons">
+    <button class="btn secondary" onclick="go(7)">← Back</button>
+    <button class="btn primary" onclick="go(9)">Unakkaga ezhudhiya kadidham 💌</button>
+  </div>
+
+</section>
+
+
+<!-- PAGE 10 : FULL LOVE LETTER -->
+
+<section class="scene">
+
+  <div class="kicker">
+    pakkam 10 · en idhayathilirundhu oru kadidham
+  </div>
+
+  <div class="letter">
+
+    <h3>En uyir Kirthi Mah-ku… ❤️</h3>
+
+    <div class="lettertext">டி தங்கம்… ❤️🥺
+
+நீ என்மேல காட்டுற காதலையும், பாசத்தையும், நேசத்தையும் உன் அளவுக்கு என்னால திருப்பிக் கொடுக்க முடியுமான்னு தெரியலடி… ஆனா என்னால முடிஞ்ச வரைக்கும் உன்னை அன்பாலயும், பாசத்தாலயும் சந்தோஷமா வச்சுக்குவேன், என் செல்லக்குட்டி… ❤️
+
+நீ எனக்கு காதலி மட்டுமில்லடி, என் வாழ்க்கையோட ராணி! நீ இல்லாத நாட்கள் எனக்கு வெறும் நாட்கள்தான்… நீ இருக்கிற ஒவ்வொரு நொடியும்தான் என் வாழ்க்கை அழகாகுது. என் சந்தோஷமும், என் காதலும், என் உலகமும் நீதான்டி தங்கமே… 🥺
+
+நீ என்மேல காட்டுற அன்பைப் பார்க்கும்போது, சில நேரம் உன்னை என் காதலியா மட்டும் பார்க்கத் தோணலடி… ஒரு அம்மாவோட அன்பையும், ஒரு குழந்தையோட பாசத்தையும் சேர்த்து என்மேல பொழியுற என் தேவதையாதான் பார்க்கிறேன்… 😭❤️
+
+உன்னை விட அதிகமா யாராலும் என்னைக் காதலிக்க முடியுமான்னு எனக்குத் தெரியல… ஆனா உன்னைத் தவிர வேற யாரோட அன்பையும் ஏத்துக்கிற அளவுக்கு என் மனசுல இடமில்லடி, என் குட்டிமா… 🧿
+
+நீ மட்டும் சரின்னு சொல்லு… உன் கனவுகளுக்கு துணையா இருப்பேன், உன் ஆசைகளுக்கு உறுதுணையா இருப்பேன், உன் வாழ்க்கையில உனக்கான உரிமையோட உன்னை ஒரு ராணியா பார்த்துப்பேன்.
+
+பெரிய வீடோ, பெரிய வசதியோ இப்போ இல்லாம இருக்கலாம்… ஆனா உன் சிரிப்புக்கும், உன் சந்தோஷத்துக்கும் குறை வராத மாதிரி என் அன்பையும், உழைப்பையும் உனக்காகக் கொடுப்பேன்.
+
+வாடி என் ராணி… என் கையைப் பிடிச்சுக்கோ. உன் வாழ்க்கையை நான் வாழ்ந்து காட்டுறேன்னு சொல்லல… உன் வாழ்க்கையில ஒவ்வொரு அடியும் உன் கூடவே நடந்து, உன் கனவுகளையும் நம்ம கனவுகளா மாத்திக்கிட்டு வாழ ஆசைப்படுறேன்.
+
+எனக்கு ஒரு வாழ்க்கை கிடைச்சிருக்கு… அந்த வாழ்க்கை முழுவதும் உன்னைக் காதலிக்கிற உரிமை மட்டும் கிடைச்சா போதும்டி என் உயிரே…! 😭❤️🥺🧿✨</div>
+
+    <div class="sign">
+      என்றும் உன் அன்புக்காக… ❤️
+    </div>
+
+  </div>
+
+  <p class="tiny">
+    Indha kadidhamum, indha pakkangalum…
+    ellame unakkaga dhaan, en thangoo. 🥺
+  </p>
+
+  <div class="buttons">
+    <button class="btn secondary" onclick="go(8)">
+      ← Thirumbi paaru
+    </button>
+
+    <button class="btn primary" onclick="celebrate()">
+      Unakku en anbu mattum ❤️
+    </button>
+  </div>
+
+</section>
+
+</main>
+</div>
+
+
+<script>
+
+// PAGE NAVIGATION
+
+let current = 0;
+
+const pages = [...document.querySelectorAll('.scene')];
+
+function go(n) {
+
+  current = Math.max(
+    0,
+    Math.min(pages.length - 1, n)
+  );
+
+  pages.forEach((p, i) => {
+    p.classList.toggle('active', i === current);
+  });
+
+  document.getElementById('count').textContent =
+    String(current + 1).padStart(2, '0') +
+    ' / ' +
+    String(pages.length).padStart(2, '0');
+
+  document.getElementById('bar').style.width =
+    ((current + 1) / pages.length * 100) + '%';
+}
+
+
+// FLOATING PARTICLES
+
+const layer = document.getElementById('particles');
+
+for (let i = 0; i < 25; i++) {
+
+  let s = document.createElement('span');
+
+  s.className = 'spark';
+
+  s.textContent = ['✦', '♡', '·', '✧'][i % 4];
+
+  s.style.left = Math.random() * 100 + '%';
+
+  s.style.animationDuration =
+    (14 + Math.random() * 18) + 's';
+
+  s.style.animationDelay =
+    (-Math.random() * 25) + 's';
+
+  s.style.fontSize =
+    (10 + Math.random() * 13) + 'px';
+
+  layer.appendChild(s);
+}
+
+
+// MOUSE LIGHT EFFECT
+
+document.addEventListener('pointermove', e => {
+
+  document.documentElement.style.setProperty(
+    '--x',
+    e.clientX + 'px'
+  );
+
+  document.documentElement.style.setProperty(
+    '--y',
+    e.clientY + 'px'
+  );
+
+});
+
+
+// OPTIONAL BACKGROUND MELODY
+
+let ctx = null;
+let voices = [];
+let playing = false;
+
+function toggleMusic() {
+
+  const label = document.getElementById('musicLabel');
+
+  if (!ctx) {
+
+    const AC =
+      window.AudioContext ||
+      window.webkitAudioContext;
+
+    if (!AC) {
+      label.textContent = 'Not supported';
+      return;
+    }
+
+    ctx = new AC();
+  }
+
+  if (!playing) {
+
+    ctx.resume();
+
+    const melody = [
+      261.63,
+      329.63,
+      392,
+      329.63,
+      293.66,
+      349.23,
+      440,
+      349.23
+    ];
+
+    melody.forEach((f, i) => {
+
+      let o = ctx.createOscillator();
+
+      let g = ctx.createGain();
+
+      o.type = 'sine';
+
+      o.frequency.value = f;
+
+      g.gain.value = .0001;
+
+      o.connect(g);
+
+      g.connect(ctx.destination);
+
+      o.start();
+
+      g.gain.setTargetAtTime(
+        .008,
+        ctx.currentTime,
+        .5
+      );
+
+      voices.push({ o, g });
+
+    });
+
+    playing = true;
+
+    label.textContent = 'Melody: on';
+
+  } else {
+
+    voices.forEach(v => {
+
+      v.g.gain.setTargetAtTime(
+        .00001,
+        ctx.currentTime,
+        .12
+      );
+
+      v.o.stop(ctx.currentTime + 1);
+
+    });
+
+    voices = [];
+
+    playing = false;
+
+    label.textContent = 'Melody: off';
+
+  }
+
+}
+
+
+// FINAL HEART CELEBRATION
+
+function celebrate() {
+
+  for (let i = 0; i < 45; i++) {
+
+    setTimeout(() => {
+
+      let h = document.createElement('span');
+
+      h.className = 'spark';
+
+      h.textContent = [
+        '♡',
+        '💗',
+        '✦',
+        '🌸'
+      ][Math.floor(Math.random() * 4)];
+
+      h.style.left = Math.random() * 100 + '%';
+
+      h.style.top = 'auto';
+
+      h.style.bottom = '-25px';
+
+      h.style.animationDuration = '6s';
+
+      h.style.fontSize =
+        (16 + Math.random() * 20) + 'px';
+
+      layer.appendChild(h);
+
+      setTimeout(() => h.remove(), 6200);
+
+    }, i * 70);
+
+  }
+
+}
+
+</script>
+
+</body>
+</html>
